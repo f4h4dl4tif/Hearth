@@ -53,6 +53,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Development aid: HEARTH_SNAPSHOT=/path.png writes the main window to a PNG and quits.
     func applicationDidFinishLaunching(_ notification: Notification) {
+        #if DEBUG
+        if let dir = GlassSnapshot.outputDir {
+            DispatchQueue.main.async { GlassSnapshot.run(to: dir) }
+            return
+        }
+        #endif
         guard let path = ProcessInfo.processInfo.environment["HEARTH_SNAPSHOT"] else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
             guard let win = NSApp.windows.first(where: { $0.isVisible && $0.contentView != nil }),
@@ -76,7 +82,7 @@ struct RootView: View {
         HStack(spacing: 0) {
             Sidebar()
             ZStack {
-                theme.bg
+                if theme.glass { Color.clear } else { theme.bg }
                 Group {
                     switch nav.page {
                     case .home: HomeView()
@@ -89,6 +95,7 @@ struct RootView: View {
                 .transition(.opacity)
             }
         }
+        .background { if theme.glass { HearthBackdrop() } }
         .ignoresSafeArea()
         .environment(\.theme, theme)
         .tint(theme.accent)
@@ -110,7 +117,7 @@ struct Sidebar: View {
     var body: some View {
         VStack(spacing: 6) {
             HearthLogo(size: 30, accent: t.accent)
-                .padding(.top, 44)
+                .padding(.top, t.glass ? 16 : 44)
                 .padding(.bottom, 18)
                 .onTapGesture { nav.go(.home) }
             item(.home)
@@ -123,9 +130,9 @@ struct Sidebar: View {
                     VStack(spacing: 3) {
                         ZStack {
                             FocusRing(progress: focus.progress, lineWidth: 2.5).frame(width: 26, height: 26)
-                            Image(systemName: "scope").font(.system(size: 10)).foregroundStyle(t.sidebarIcon)
+                            Image(systemName: "scope").font(.system(size: 10)).foregroundStyle(t.railIcon)
                         }
-                        Text(focus.display).font(.system(size: 9, weight: .semibold).monospacedDigit()).foregroundStyle(t.sidebarIcon)
+                        Text(focus.display).font(.system(size: 9, weight: .semibold).monospacedDigit()).foregroundStyle(t.railIcon)
                     }
                 }
                 .buttonStyle(.plain)
@@ -140,7 +147,7 @@ struct Sidebar: View {
         }
         .frame(width: 68)
         .frame(maxHeight: .infinity)
-        .background(t.sidebar)
+        .modifier(SidebarSurface())
     }
 
     private func item(_ p: Page) -> some View {
@@ -160,9 +167,9 @@ struct SidebarButton: View {
         Button(action: action) {
             Image(systemName: selected ? filled(symbol) : symbol)
                 .font(.system(size: 15, weight: .regular))
-                .foregroundStyle(selected ? t.accent : t.sidebarIcon.opacity(hover ? 1 : 0.8))
+                .foregroundStyle(selected ? t.accent : t.railIcon.opacity(hover ? 1 : 0.8))
                 .frame(width: 40, height: 38)
-                .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(selected ? Color.white.opacity(0.14) : (hover ? Color.white.opacity(0.07) : .clear)))
+                .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(selected ? t.railHighlight : (hover ? t.railHover : .clear)))
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

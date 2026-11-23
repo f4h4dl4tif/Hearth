@@ -114,7 +114,7 @@ import UniformTypeIdentifiers
             let p = Palette.find(s.paletteID)
             swatch = dark ? p.dark : p.light
         }
-        return Theme(swatch: swatch, font: s.font, isDark: dark)
+        return Theme(swatch: swatch, font: s.font, isDark: dark, glass: s.glass && GlassSupport.available)
     }
 
     // MARK: Images

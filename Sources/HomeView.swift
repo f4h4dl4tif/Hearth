@@ -116,8 +116,7 @@ struct QuoteCard: View {
         }
         .padding(.horizontal, 18).padding(.vertical, 14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(t.surface))
-        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(t.border, lineWidth: 1))
+        .glassSurface(RoundedRectangle(cornerRadius: 14, style: .continuous), fill: t.surface, stroke: t.border)
         .onHover { hover = $0 }
     }
 }
@@ -149,11 +148,10 @@ struct CountdownBanner: View {
                     }
                 }
                 .padding(.horizontal, 18).padding(.vertical, 13)
-                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(t.banner))
+                .glassSurface(RoundedRectangle(cornerRadius: 12, style: .continuous), fill: t.banner, stroke: t.border.opacity(0.6), tint: t.accent.opacity(0.12))
                 .overlay(alignment: .leading) {
                     UnevenRoundedRectangle(topLeadingRadius: 12, bottomLeadingRadius: 12).fill(t.accent).frame(width: 4)
                 }
-                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(t.border.opacity(0.6), lineWidth: 1))
                 .transition(.opacity.combined(with: .move(edge: .top)))
             }
         }
@@ -244,8 +242,7 @@ struct TopChip: View {
             .opacity(hover ? 1 : 0.55)
         }
         .padding(.leading, 7).padding(.trailing, 11).padding(.vertical, 5)
-        .background(Capsule().fill(t.surface))
-        .overlay(Capsule().strokeBorder(t.border, lineWidth: 1))
+        .glassSurface(Capsule(), fill: t.surface, stroke: t.border)
         .onHover { hover = $0 }
     }
 }

@@ -13,9 +13,8 @@ struct CardBox<Content: View>: View {
         content
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(t.surface))
-            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(t.border, lineWidth: 1))
-            .shadow(color: .black.opacity(t.isDark ? 0.22 : 0.035), radius: 12, y: 4)
+            .glassSurface(RoundedRectangle(cornerRadius: 18, style: .continuous), fill: t.surface, stroke: t.border,
+                          shadow: .black.opacity(t.isDark ? 0.22 : 0.035), shadowRadius: 12, shadowY: 4)
     }
 }
 

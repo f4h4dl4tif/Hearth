@@ -75,6 +75,7 @@ struct SettingsView: View {
                     FieldLabel("Mode").frame(width: 110, alignment: .leading)
                     Segmented(options: AppearanceMode.allCases, selection: $store.data.settings.appearance) { $0.label }
                 }
+                GlassThemeRow()
                 ForEach([Palette.Group.everyday, .seasonal], id: \.self) { group in
                     VStack(alignment: .leading, spacing: 10) {
                         FieldLabel(group.rawValue)

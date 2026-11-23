@@ -94,8 +94,7 @@ struct ConsumingView: View {
             Text(label).font(t.f(12.5)).foregroundStyle(t.muted)
         }
         .padding(.horizontal, 14).padding(.vertical, 8)
-        .background(Capsule().fill(t.surface))
-        .overlay(Capsule().strokeBorder(t.border, lineWidth: 1))
+        .glassSurface(Capsule(), fill: t.surface, stroke: t.border)
     }
 
     private func tile(_ item: MediaItem) -> some View {

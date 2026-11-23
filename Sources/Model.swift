@@ -247,6 +247,8 @@ struct AppSettings: Codable {
     var focus = FocusSettings()
     var onlyMyQuotes = false
     var quoteOffset = 0
+    /// Liquid Glass theme (macOS 26+). Missing in older files decodes to false via Store.decodeTolerant.
+    var glass = false
 }
 
 struct DashboardData: Codable {

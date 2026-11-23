@@ -227,6 +227,8 @@ struct Theme {
     var swatch: Swatch
     var font: AppFont
     var isDark: Bool
+    /// Liquid Glass theme on (only ever true on macOS 26+).
+    var glass = false
 
     var bg: Color { Color(hex: swatch.bg) }
     var surface: Color { Color(hex: swatch.surface) }
@@ -238,6 +240,10 @@ struct Theme {
     var border: Color { Color(hex: swatch.border) }
     var banner: Color { Color(hex: swatch.banner) }
     var subtle: Color { text.opacity(isDark ? 0.06 : 0.045) }
+    /// Rail icon colour: on the light glass rail the palette's pale sidebar icons would vanish, so use ink instead.
+    var railIcon: Color { glass && !isDark ? text.opacity(0.72) : sidebarIcon }
+    var railHighlight: Color { glass && !isDark ? text.opacity(0.08) : Color.white.opacity(0.14) }
+    var railHover: Color { glass && !isDark ? text.opacity(0.05) : Color.white.opacity(0.07) }
 
     func f(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font { font.font(size, weight) }
     func quote(_ size: CGFloat) -> Font { .system(size: size, weight: .regular, design: .serif).italic() }
